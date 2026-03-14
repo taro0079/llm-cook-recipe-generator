@@ -1,0 +1,42 @@
+<%= form_with(model: ingredient) do |form| %>
+  <% if ingredient.errors.any? %>
+    <div class="bg-red-50 border border-red-300 text-red-700 rounded p-4 mb-4">
+      <h2 class="font-bold"><%= pluralize(ingredient.errors.count, "error") %>
+        prohibited this ingredient from being saved:</h2>
+
+      <ul class="list-disc list-inside mt-2">
+        <% ingredient.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-4">
+    <%= form.label :name, class: "block text-gray-700 font-medium mb-1" %>
+    <%= form.text_field :name,
+                    class:
+                      "w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-gray-400" %>
+  </div>
+
+  <div class="mb-4">
+    <%= form.label :quantity, class: "block text-gray-700 font-medium mb-1" %>
+    <%= form.number_field :quantity,
+                      step: 0.01,
+                      class:
+                        "w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-gray-400" %>
+  </div>
+
+  <div class="mb-4">
+    <%= form.label :explanation, class: "block text-gray-700 font-medium mb-1" %>
+    <%= form.text_area :explanation,
+                      rows: 4,
+                      class:
+                        "w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-gray-400" %>
+  </div>
+
+  <div>
+    <%= form.submit class:
+                  "bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 cursor-pointer" %>
+  </div>
+<% end %>

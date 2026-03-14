@@ -1,0 +1,11 @@
+<% content_for :title, "New ingredient" %>
+
+<h1 class="page-title">New ingredient</h1>
+
+<%= render "form", ingredient: @ingredient %>
+
+<br>
+
+<div class="mt-4">
+  <%= link_to "Back to ingredients", ingredients_path, class: "text-gray-600 hover:underline" %>
+</div>
